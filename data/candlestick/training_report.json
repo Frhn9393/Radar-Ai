@@ -1,35 +1,35 @@
 {
-  "rowCount": 243240,
-  "freshRows": 228700,
-  "labelledRows": 241920,
+  "rowCount": 243890,
+  "freshRows": 227557,
+  "labelledRows": 242570,
   "unlabelledRecentRows": 1320,
-  "latestOhlcvDate": "2026-12-04",
+  "latestOhlcvDate": "2026-12-11",
   "tickerCount": 132,
-  "fileBytes": 27414325,
+  "fileBytes": 27476145,
   "datasetQuality": {
     "ok": true,
     "issues": [],
-    "rowCount": 243240,
+    "rowCount": 243890,
     "tickerCount": 132,
     "duplicateKeys": 0,
     "invalidRows": 0,
-    "fileBytes": 27414325,
+    "fileBytes": 27476145,
     "patternCounts": {
-      "bullishEngulfing": 13797,
-      "hammer": 14626,
-      "morningStar": 7710,
-      "threeWhiteSoldiers": 973,
-      "piercingLine": 3426,
-      "breakoutVolume": 6828
+      "bullishEngulfing": 13828,
+      "hammer": 14656,
+      "morningStar": 7725,
+      "threeWhiteSoldiers": 974,
+      "piercingLine": 3440,
+      "breakoutVolume": 6831
     }
   },
   "patternCounts": {
-    "bullishEngulfing": 13797,
-    "hammer": 14626,
-    "morningStar": 7710,
-    "threeWhiteSoldiers": 973,
-    "piercingLine": 3426,
-    "breakoutVolume": 6828
+    "bullishEngulfing": 13828,
+    "hammer": 14656,
+    "morningStar": 7725,
+    "threeWhiteSoldiers": 974,
+    "piercingLine": 3440,
+    "breakoutVolume": 6831
   },
   "patternTargetMet": {
     "bullishEngulfing": true,
@@ -41,634 +41,634 @@
   },
   "modelPublicationStatus": "BLOCKED_PATTERN_SUPPORT",
   "modelPublicationIssues": [
-    "threeWhiteSoldiers=973 (need 2000)"
+    "threeWhiteSoldiers=974 (need 2000)"
   ],
   "validation": null,
   "selectedTickers": [
     {
       "ticker": "BBCA",
-      "avgTurnover20": 1122179085000,
+      "avgTurnover20": 1008991614375,
       "splitEvents": 1
     },
     {
       "ticker": "BBRI",
-      "avgTurnover20": 709015496400,
+      "avgTurnover20": 626087702900,
       "splitEvents": 1
     },
     {
       "ticker": "BMRI",
-      "avgTurnover20": 562847271750,
+      "avgTurnover20": 536082258700,
       "splitEvents": 2
     },
     {
       "ticker": "BUMI",
-      "avgTurnover20": 390788356625,
+      "avgTurnover20": 372340582925,
       "splitEvents": 0
     },
     {
       "ticker": "BRPT",
-      "avgTurnover20": 376178621425,
+      "avgTurnover20": 355672183250,
       "splitEvents": 4
     },
     {
-      "ticker": "TLKM",
-      "avgTurnover20": 360176849850,
+      "ticker": "BRMS",
+      "avgTurnover20": 350387414960,
       "splitEvents": 0
     },
     {
-      "ticker": "BRMS",
-      "avgTurnover20": 357739955430,
+      "ticker": "TLKM",
+      "avgTurnover20": 326457161300,
       "splitEvents": 0
     },
     {
       "ticker": "ASII",
-      "avgTurnover20": 271466267750,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "ANTM",
-      "avgTurnover20": 164568769900,
+      "avgTurnover20": 238136852500,
       "splitEvents": 0
     },
     {
       "ticker": "DEWA",
-      "avgTurnover20": 156751514410,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "TPIA",
-      "avgTurnover20": 154397691325,
-      "splitEvents": 2
-    },
-    {
-      "ticker": "AMMN",
-      "avgTurnover20": 152755347450,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "BBNI",
-      "avgTurnover20": 150373190700,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "TINS",
-      "avgTurnover20": 150327519500,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "GOTO",
-      "avgTurnover20": 143723460265,
+      "avgTurnover20": 167214023600,
       "splitEvents": 0
     },
     {
       "ticker": "AADI",
-      "avgTurnover20": 140400907250,
+      "avgTurnover20": 155637851125,
       "splitEvents": 0
     },
     {
-      "ticker": "PTRO",
-      "avgTurnover20": 112846777850,
-      "splitEvents": 1
+      "ticker": "AMMN",
+      "avgTurnover20": 153189730600,
+      "splitEvents": 0
     },
     {
-      "ticker": "RAJA",
-      "avgTurnover20": 99164917005,
-      "splitEvents": 1
+      "ticker": "ANTM",
+      "avgTurnover20": 143361567050,
+      "splitEvents": 0
     },
     {
-      "ticker": "MDKA",
-      "avgTurnover20": 88142015725,
+      "ticker": "GOTO",
+      "avgTurnover20": 139885153615,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "TINS",
+      "avgTurnover20": 135015536600,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "TPIA",
+      "avgTurnover20": 133334320175,
+      "splitEvents": 2
+    },
+    {
+      "ticker": "BBNI",
+      "avgTurnover20": 124414016950,
       "splitEvents": 1
     },
     {
       "ticker": "BREN",
-      "avgTurnover20": 84357741100,
+      "avgTurnover20": 91143111450,
       "splitEvents": 0
     },
     {
-      "ticker": "ISAT",
-      "avgTurnover20": 81140573725,
+      "ticker": "ADRO",
+      "avgTurnover20": 85593484950,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "PTRO",
+      "avgTurnover20": 83101937200,
       "splitEvents": 1
     },
     {
-      "ticker": "ADRO",
-      "avgTurnover20": 81052207650,
+      "ticker": "MDKA",
+      "avgTurnover20": 78959835075,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "ISAT",
+      "avgTurnover20": 78196587575,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "MBMA",
+      "avgTurnover20": 71107447090,
       "splitEvents": 0
     },
     {
       "ticker": "WIFI",
-      "avgTurnover20": 78878698900,
+      "avgTurnover20": 69056628025,
       "splitEvents": 0
     },
     {
       "ticker": "BRIS",
-      "avgTurnover20": 76859258375,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "MBMA",
-      "avgTurnover20": 69422953750,
+      "avgTurnover20": 64756461000,
       "splitEvents": 0
     },
     {
       "ticker": "MEDC",
-      "avgTurnover20": 65938815925,
+      "avgTurnover20": 61947605050,
       "splitEvents": 1
     },
     {
       "ticker": "UNTR",
-      "avgTurnover20": 65247658000,
+      "avgTurnover20": 61293925625,
       "splitEvents": 0
     },
     {
       "ticker": "KOTA",
-      "avgTurnover20": 63108853330,
+      "avgTurnover20": 58960820610,
       "splitEvents": 0
     },
     {
-      "ticker": "VKTR",
-      "avgTurnover20": 62540870160,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "PTBA",
-      "avgTurnover20": 61100302100,
+      "ticker": "RAJA",
+      "avgTurnover20": 58843921235,
       "splitEvents": 1
     },
     {
       "ticker": "INDF",
-      "avgTurnover20": 53527031875,
+      "avgTurnover20": 53889410875,
       "splitEvents": 0
+    },
+    {
+      "ticker": "PTBA",
+      "avgTurnover20": 50091207650,
+      "splitEvents": 1
     },
     {
       "ticker": "INCO",
-      "avgTurnover20": 52901051800,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "JPFA",
-      "avgTurnover20": 52237939675,
+      "avgTurnover20": 48659301450,
       "splitEvents": 0
     },
     {
       "ticker": "PGAS",
-      "avgTurnover20": 50716051500,
+      "avgTurnover20": 44801581400,
       "splitEvents": 0
     },
     {
-      "ticker": "AMRT",
-      "avgTurnover20": 45846818975,
+      "ticker": "JPFA",
+      "avgTurnover20": 44189793875,
       "splitEvents": 0
     },
     {
       "ticker": "EXCL",
-      "avgTurnover20": 45675558475,
+      "avgTurnover20": 43452894950,
       "splitEvents": 0
     },
     {
-      "ticker": "CPIN",
-      "avgTurnover20": 42674215800,
+      "ticker": "AMRT",
+      "avgTurnover20": 42886042100,
       "splitEvents": 0
     },
     {
       "ticker": "ADMR",
-      "avgTurnover20": 40011058575,
+      "avgTurnover20": 40738186125,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "CPIN",
+      "avgTurnover20": 39798365200,
       "splitEvents": 0
     },
     {
       "ticker": "INDY",
-      "avgTurnover20": 39809645550,
+      "avgTurnover20": 38812515950,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "VKTR",
+      "avgTurnover20": 37439540270,
       "splitEvents": 0
     },
     {
       "ticker": "ARCI",
-      "avgTurnover20": 37638991050,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "ICBP",
-      "avgTurnover20": 37622808625,
+      "avgTurnover20": 34163579575,
       "splitEvents": 0
     },
     {
       "ticker": "UNVR",
-      "avgTurnover20": 33397098725,
+      "avgTurnover20": 33231410000,
       "splitEvents": 1
     },
     {
-      "ticker": "ITMG",
-      "avgTurnover20": 30516589125,
-      "splitEvents": 0
-    },
-    {
       "ticker": "SGER",
-      "avgTurnover20": 29599871700,
+      "avgTurnover20": 32136275025,
       "splitEvents": 3
     },
     {
+      "ticker": "ICBP",
+      "avgTurnover20": 31950627750,
+      "splitEvents": 0
+    },
+    {
       "ticker": "PSAB",
-      "avgTurnover20": 29406683120,
+      "avgTurnover20": 27958700880,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "NCKL",
+      "avgTurnover20": 27280241250,
       "splitEvents": 0
     },
     {
       "ticker": "KLBF",
-      "avgTurnover20": 29318452425,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "ESSA",
-      "avgTurnover20": 28939596980,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "NCKL",
-      "avgTurnover20": 28882409250,
+      "avgTurnover20": 25332543650,
       "splitEvents": 0
     },
     {
       "ticker": "AKRA",
-      "avgTurnover20": 24329044500,
+      "avgTurnover20": 25047286625,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "CTRA",
+      "avgTurnover20": 23992987895,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "ITMG",
+      "avgTurnover20": 23384176000,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "ESSA",
+      "avgTurnover20": 21047382055,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "ERAA",
+      "avgTurnover20": 19075868625,
       "splitEvents": 1
     },
     {
       "ticker": "INKP",
-      "avgTurnover20": 23353229875,
+      "avgTurnover20": 18097417375,
       "splitEvents": 0
-    },
-    {
-      "ticker": "BBTN",
-      "avgTurnover20": 21329229625,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "CTRA",
-      "avgTurnover20": 21258890925,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "ERAA",
-      "avgTurnover20": 20164280145,
-      "splitEvents": 1
     },
     {
       "ticker": "TOBA",
-      "avgTurnover20": 18291721160,
+      "avgTurnover20": 16915565830,
       "splitEvents": 1
     },
     {
-      "ticker": "AALI",
-      "avgTurnover20": 17018376500,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "SMGR",
-      "avgTurnover20": 15703348125,
+      "ticker": "BBTN",
+      "avgTurnover20": 16471977200,
       "splitEvents": 0
     },
     {
       "ticker": "MTEL",
-      "avgTurnover20": 15456919260,
+      "avgTurnover20": 16289662710,
       "splitEvents": 0
     },
     {
-      "ticker": "PGEO",
-      "avgTurnover20": 14504448575,
+      "ticker": "SMGR",
+      "avgTurnover20": 14377520250,
       "splitEvents": 0
     },
     {
       "ticker": "TAPG",
-      "avgTurnover20": 12986094700,
+      "avgTurnover20": 14077381375,
       "splitEvents": 0
     },
     {
-      "ticker": "AVIA",
-      "avgTurnover20": 12847591680,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "PWON",
-      "avgTurnover20": 12425644470,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "MAPA",
-      "avgTurnover20": 12410146825,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "TOWR",
-      "avgTurnover20": 12310477640,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "BBYB",
-      "avgTurnover20": 11476488580,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "KIJA",
-      "avgTurnover20": 11450263140,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "CMRY",
-      "avgTurnover20": 11328703750,
+      "ticker": "AALI",
+      "avgTurnover20": 14055150250,
       "splitEvents": 0
     },
     {
       "ticker": "PANI",
-      "avgTurnover20": 11313428800,
+      "avgTurnover20": 12825504750,
       "splitEvents": 0
     },
     {
-      "ticker": "LSIP",
-      "avgTurnover20": 10645092275,
+      "ticker": "PGEO",
+      "avgTurnover20": 12140943200,
       "splitEvents": 0
     },
     {
-      "ticker": "HRTA",
-      "avgTurnover20": 10589018675,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "MYOR",
-      "avgTurnover20": 10297842325,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "DMAS",
-      "avgTurnover20": 10129143305,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "SSIA",
-      "avgTurnover20": 9259538425,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "MIKA",
-      "avgTurnover20": 8733604950,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "INTP",
-      "avgTurnover20": 8484126500,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "ELSA",
-      "avgTurnover20": 8039703375,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "CYBR",
-      "avgTurnover20": 7993958720,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "HRUM",
-      "avgTurnover20": 7752574975,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "BUKA",
-      "avgTurnover20": 6829873185,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "TKIM",
-      "avgTurnover20": 6790942000,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "DKFT",
-      "avgTurnover20": 6606655825,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "BSDE",
-      "avgTurnover20": 6327077960,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "MARK",
-      "avgTurnover20": 6218531075,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "MSJA",
-      "avgTurnover20": 6136270000,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "ACES",
-      "avgTurnover20": 5891616180,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "BDMN",
-      "avgTurnover20": 5784792450,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "BNGA",
-      "avgTurnover20": 5778291350,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "MAPI",
-      "avgTurnover20": 5720100375,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "SMRA",
-      "avgTurnover20": 5675349560,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "RMKE",
-      "avgTurnover20": 5377506540,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "AUTO",
-      "avgTurnover20": 5041006350,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "BTPS",
-      "avgTurnover20": 4989022950,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "SIDO",
-      "avgTurnover20": 4760041550,
-      "splitEvents": 2
-    },
-    {
-      "ticker": "ASSA",
-      "avgTurnover20": 4451250180,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "BBHI",
-      "avgTurnover20": 3898160425,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "HEAL",
-      "avgTurnover20": 3888708750,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "NISP",
-      "avgTurnover20": 3795821350,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "SMSM",
-      "avgTurnover20": 3726579150,
+      "ticker": "PWON",
+      "avgTurnover20": 11921392700,
       "splitEvents": 0
     },
     {
       "ticker": "DOID",
-      "avgTurnover20": 3692010495,
+      "avgTurnover20": 11672113490,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "BBYB",
+      "avgTurnover20": 11526613685,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "MAPA",
+      "avgTurnover20": 11346016000,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "CMRY",
+      "avgTurnover20": 10837229950,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "KIJA",
+      "avgTurnover20": 10560579975,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "TOWR",
+      "avgTurnover20": 10211541320,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "HRTA",
+      "avgTurnover20": 10095173150,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "AVIA",
+      "avgTurnover20": 10074895020,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "MYOR",
+      "avgTurnover20": 8810621525,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "LSIP",
+      "avgTurnover20": 8717155675,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "DMAS",
+      "avgTurnover20": 7999487940,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "CYBR",
+      "avgTurnover20": 7758657780,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "INTP",
+      "avgTurnover20": 7734587875,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "TKIM",
+      "avgTurnover20": 7675965200,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "MSJA",
+      "avgTurnover20": 7478134860,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "SSIA",
+      "avgTurnover20": 7258483825,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "BSDE",
+      "avgTurnover20": 7132757000,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "HRUM",
+      "avgTurnover20": 7032213625,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "ELSA",
+      "avgTurnover20": 6706341325,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "DKFT",
+      "avgTurnover20": 6452078625,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "MARK",
+      "avgTurnover20": 6254980475,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "BUKA",
+      "avgTurnover20": 6206076575,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "BDMN",
+      "avgTurnover20": 5953161200,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "BNGA",
+      "avgTurnover20": 5757844675,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "AUTO",
+      "avgTurnover20": 5695625950,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "MAPI",
+      "avgTurnover20": 5452177400,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "HEAL",
+      "avgTurnover20": 5356869200,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "BTPS",
+      "avgTurnover20": 5173516775,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "ACES",
+      "avgTurnover20": 5131275270,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "SMRA",
+      "avgTurnover20": 4645233830,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "SIDO",
+      "avgTurnover20": 4643368820,
+      "splitEvents": 2
+    },
+    {
+      "ticker": "RMKE",
+      "avgTurnover20": 4552386580,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "MIKA",
+      "avgTurnover20": 4522613950,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "ASSA",
+      "avgTurnover20": 3998646800,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "BBHI",
+      "avgTurnover20": 3877577450,
       "splitEvents": 0
     },
     {
       "ticker": "SSMS",
-      "avgTurnover20": 3521501450,
+      "avgTurnover20": 3488278250,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "NISP",
+      "avgTurnover20": 3364720675,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "NICL",
+      "avgTurnover20": 3204405610,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "SMSM",
+      "avgTurnover20": 2974058900,
       "splitEvents": 0
     },
     {
       "ticker": "SMDR",
-      "avgTurnover20": 3469395060,
+      "avgTurnover20": 2874132390,
       "splitEvents": 2
     },
     {
-      "ticker": "ALII",
-      "avgTurnover20": 3377153775,
+      "ticker": "HATM",
+      "avgTurnover20": 2572290390,
       "splitEvents": 0
     },
     {
       "ticker": "CLEO",
-      "avgTurnover20": 2737741580,
+      "avgTurnover20": 2300453050,
       "splitEvents": 2
     },
     {
-      "ticker": "NICL",
-      "avgTurnover20": 2508230270,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "DSNG",
-      "avgTurnover20": 2457745050,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "SILO",
-      "avgTurnover20": 2293590200,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "HATM",
-      "avgTurnover20": 2219642320,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "BJTM",
-      "avgTurnover20": 2114249945,
+      "ticker": "CFIN",
+      "avgTurnover20": 2067914310,
       "splitEvents": 0
     },
     {
       "ticker": "LPKR",
-      "avgTurnover20": 2064005770,
+      "avgTurnover20": 1865095885,
       "splitEvents": 0
     },
     {
+      "ticker": "DSNG",
+      "avgTurnover20": 1859990825,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "BJTM",
+      "avgTurnover20": 1852061000,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "ALII",
+      "avgTurnover20": 1732142075,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "SILO",
+      "avgTurnover20": 1703218750,
+      "splitEvents": 1
+    },
+    {
       "ticker": "PNBN",
-      "avgTurnover20": 1780832700,
+      "avgTurnover20": 1567534050,
       "splitEvents": 0
     },
     {
       "ticker": "BJBR",
-      "avgTurnover20": 1460794775,
+      "avgTurnover20": 1483322975,
       "splitEvents": 0
     },
     {
       "ticker": "NEST",
-      "avgTurnover20": 1421060380,
+      "avgTurnover20": 1466737010,
       "splitEvents": 0
     },
     {
       "ticker": "UNTD",
-      "avgTurnover20": 1226483090,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "DRMA",
-      "avgTurnover20": 1170709350,
+      "avgTurnover20": 1337736125,
       "splitEvents": 0
     },
     {
       "ticker": "AREA",
-      "avgTurnover20": 1147729905,
+      "avgTurnover20": 1178340005,
       "splitEvents": 0
     },
     {
-      "ticker": "CFIN",
-      "avgTurnover20": 1017996410,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "DAAZ",
-      "avgTurnover20": 1009887350,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "IPCC",
-      "avgTurnover20": 963926750,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "WIRG",
-      "avgTurnover20": 887136300,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "PBID",
-      "avgTurnover20": 883514275,
-      "splitEvents": 1
-    },
-    {
-      "ticker": "BIRD",
-      "avgTurnover20": 868198575,
-      "splitEvents": 0
-    },
-    {
-      "ticker": "APLN",
-      "avgTurnover20": 862765065,
+      "ticker": "DRMA",
+      "avgTurnover20": 1068021750,
       "splitEvents": 0
     },
     {
       "ticker": "ROTI",
-      "avgTurnover20": 844514790,
+      "avgTurnover20": 956629080,
       "splitEvents": 0
     },
     {
-      "ticker": "ASRI",
-      "avgTurnover20": 828850820,
+      "ticker": "DAAZ",
+      "avgTurnover20": 939396800,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "BIRD",
+      "avgTurnover20": 829121800,
       "splitEvents": 0
     },
     {
       "ticker": "ELIT",
-      "avgTurnover20": 792463920,
+      "avgTurnover20": 783341330,
       "splitEvents": 0
     },
     {
-      "ticker": "TMAS",
-      "avgTurnover20": 503676260,
-      "splitEvents": 2
+      "ticker": "IPCC",
+      "avgTurnover20": 771263800,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "APLN",
+      "avgTurnover20": 765810950,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "WIRG",
+      "avgTurnover20": 731503750,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "PBID",
+      "avgTurnover20": 715502400,
+      "splitEvents": 1
+    },
+    {
+      "ticker": "ASRI",
+      "avgTurnover20": 672063795,
+      "splitEvents": 0
+    },
+    {
+      "ticker": "BSBK",
+      "avgTurnover20": 547983720,
+      "splitEvents": 0
     }
   ]
 }
