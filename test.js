@@ -21,6 +21,7 @@ const { fetchBroksum } = require('./services/broksumService');
 const { validateDatasetQuality, findUnderSupportedPatterns } = require('./scripts/candlestickDataset');
 const { analyzeStock, runScreener, hasUsableRealtimeData } = require('./services/stockService');
 const { isSameOriginRequest, getClientIdentity, allowRateLimitedRequest } = require('./services/requestGuard');
+const { getOrLoadShared, respondWithSharedCache, clearSharedCacheForTests } = require('./services/sharedCache');
 const { csvRow } = require('./public/js/modules/csvExport');
 
 let totalTests = 0;
@@ -217,6 +218,133 @@ async function testTelegramConnectionGuards() {
     assert(setupStatus === 401, 'Telegram webhook setup endpoint fails closed without CRON_SECRET authorization');
 }
 
+async function testSharedResponseCache() {
+    const previousUrl = process.env.KV_REST_API_URL;
+    const previousToken = process.env.KV_REST_API_TOKEN;
+    const previousVercel = process.env.VERCEL;
+    const previousNodeEnv = process.env.NODE_ENV;
+    const previousFetch = global.fetch;
+    const sharedValues = new Map();
+    const rateCounts = new Map();
+    process.env.KV_REST_API_URL = 'https://redis.example.test';
+    process.env.KV_REST_API_TOKEN = 'test-kv-secret';
+    delete process.env.VERCEL;
+    process.env.NODE_ENV = 'test';
+    clearSharedCacheForTests();
+
+    global.fetch = async (url, options) => {
+        const command = JSON.parse(options.body);
+        let result = null;
+        if (command[0] === 'GET') {
+            result = sharedValues.get(command[1]) ?? null;
+        } else if (command[0] === 'SET') {
+            const key = command[1];
+            if (command.includes('NX')) {
+                if (!sharedValues.has(key)) {
+                    sharedValues.set(key, command[2]);
+                    result = 'OK';
+                }
+            } else {
+                sharedValues.set(key, command[2]);
+                result = 'OK';
+            }
+        } else if (command[0] === 'EVAL' && String(command[1]).includes('INCR')) {
+            const key = command[3];
+            const count = (rateCounts.get(key) || 0) + 1;
+            rateCounts.set(key, count);
+            result = count <= Number(command[5]) ? 1 : 0;
+        } else if (command[0] === 'EVAL') {
+            const key = command[3];
+            if (sharedValues.get(key) === command[4]) sharedValues.delete(key);
+            result = 1;
+        }
+        return { ok: true, json: async () => ({ result }), url: String(url) };
+    };
+
+    try {
+        let loads = 0;
+        const first = await getOrLoadShared('tests:shared-cache-fresh', { ttlSeconds: 30 }, async () => ({ value: ++loads }));
+        const second = await getOrLoadShared('tests:shared-cache-fresh', { ttlSeconds: 30 }, async () => ({ value: ++loads }));
+        assert(first.value.value === 1 && second.value.value === 1 && loads === 1, 'Shared response cache reuses a fresh result across repeated reads');
+        assert(first.dataFreshness.state === 'fresh' && Number.isFinite(Date.parse(first.dataFreshness.asOf)), 'Shared cache returns explicit freshness metadata');
+        clearSharedCacheForTests();
+        const crossInstance = await getOrLoadShared('tests:shared-cache-fresh', { ttlSeconds: 30 }, async () => ({ value: ++loads }));
+        assert(crossInstance.value.value === 1 && loads === 1, 'A cold function instance can reuse the value persisted in shared Redis');
+
+        const staleKey = 'tests:shared-cache-stale';
+        await getOrLoadShared(staleKey, { ttlSeconds: 1, staleSeconds: 60, allowStale: true }, async () => ({ price: 123 }));
+        const realNow = Date.now;
+        Date.now = () => realNow() + 2000;
+        try {
+            const stale = await getOrLoadShared(staleKey, { ttlSeconds: 1, staleSeconds: 60, allowStale: true, refresh: true }, async () => { throw new Error('provider down'); });
+            assert(stale.dataFreshness.state === 'stale' && stale.value.price === 123, 'Context cache can return stale data with an explicit stale marker during provider failure');
+            let stalePriceRejected = false;
+            try {
+                await getOrLoadShared(staleKey, { ttlSeconds: 1, staleSeconds: 0, allowStale: false, refresh: true }, async () => { throw new Error('provider down'); });
+            } catch { stalePriceRejected = true; }
+            assert(stalePriceRejected, 'Stale data is rejected when a route does not allow stale values');
+        } finally {
+            Date.now = realNow;
+        }
+
+        let embeddedStaleRejected = false;
+        try {
+            await getOrLoadShared('tests:embedded-stale-too-old', { ttlSeconds: 60, staleSeconds: 300, allowStale: true }, async () => ({
+                news: [{ title: 'Old item' }],
+                dataFreshness: { state: 'stale', asOf: new Date(Date.now() - 10 * 60 * 1000).toISOString() }
+            }));
+        } catch { embeddedStaleRejected = true; }
+        assert(embeddedStaleRejected, 'Embedded stale data older than the configured stale window is rejected');
+
+        const mockRequest = { ip: '203.0.113.77', get: () => '' };
+        function mockResponse() {
+            return {
+                statusCode: 200,
+                body: null,
+                headers: {},
+                status(code) { this.statusCode = code; return this; },
+                set(name, value) { this.headers[name] = value; return this; },
+                json(body) { this.body = body; return this; }
+            };
+        }
+        const limitedOptions = { cacheKey: 'tests:route-rate-limit', route: 'tests-shared-route', limit: 1, ttlSeconds: 30 };
+        const firstResponse = mockResponse();
+        await respondWithSharedCache(mockRequest, firstResponse, limitedOptions, async () => ({ rows: [1] }));
+        const secondResponse = mockResponse();
+        await respondWithSharedCache(mockRequest, secondResponse, limitedOptions, async () => ({ rows: [2] }));
+        assert(firstResponse.statusCode === 200 && secondResponse.statusCode === 429 && secondResponse.headers['Retry-After'] === '60', 'Per-IP route limiting still applies when the shared response is cached');
+
+        const networkBrokenFetch = global.fetch;
+        global.fetch = async () => { throw new Error('Redis unavailable'); };
+        const localKey = 'tests:local-fresh-fallback';
+        clearSharedCacheForTests();
+        global.fetch = networkBrokenFetch;
+        await getOrLoadShared(localKey, { ttlSeconds: 30 }, async () => ({ ok: true }));
+        global.fetch = async () => { throw new Error('Redis unavailable'); };
+        const localFresh = await getOrLoadShared(localKey, { ttlSeconds: 30 }, async () => ({ ok: false }));
+        assert(localFresh.value.ok === true && localFresh.dataFreshness.state === 'fresh', 'A valid fresh local cache survives a temporary KV outage');
+        const forcedLocalFresh = await getOrLoadShared(localKey, { ttlSeconds: 30, refresh: true }, async () => ({ ok: false }));
+        assert(forcedLocalFresh.value.ok === true && forcedLocalFresh.dataFreshness.state === 'fresh', 'A forced refresh still serves a fresh local copy when KV is unreachable');
+
+        clearSharedCacheForTests();
+        process.env.VERCEL = '1';
+        let closedOnColdKvFailure = false;
+        try {
+            await getOrLoadShared('tests:production-kv-failure', { ttlSeconds: 30 }, async () => ({ ok: true }));
+        } catch (error) {
+            closedOnColdKvFailure = error?.code === 'CACHE_UNAVAILABLE';
+        }
+        assert(closedOnColdKvFailure, 'Production cache fails closed when KV is unavailable and no fresh local copy exists');
+    } finally {
+        clearSharedCacheForTests();
+        global.fetch = previousFetch;
+        if (previousUrl === undefined) delete process.env.KV_REST_API_URL; else process.env.KV_REST_API_URL = previousUrl;
+        if (previousToken === undefined) delete process.env.KV_REST_API_TOKEN; else process.env.KV_REST_API_TOKEN = previousToken;
+        if (previousVercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = previousVercel;
+        if (previousNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = previousNodeEnv;
+    }
+}
+
 async function testAutomaticCorporateNewsAlerts() {
     const now = Date.now();
     const recentAcquisition = { title: 'Emiten akuisisi perusahaan energi', ticker: 'ABCD', source: 'Media A', link: 'https://example.com/a', pubDate: new Date(now - 60_000).toISOString() };
@@ -385,6 +513,7 @@ async function runAllTests() {
     console.log('════════════════════════════════════════════════════════════════\n');
 
     await testTelegramConnectionGuards();
+    await testSharedResponseCache();
     await testAutomaticCorporateNewsAlerts();
 
     // ── 1. Unit Tests: sanitizeTicker ───────────────────────────

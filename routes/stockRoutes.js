@@ -6,6 +6,7 @@ const { formatJakartaDate, daysAgoJakarta, tradingDateBounds } = require('../ser
 const { waitUntil } = require('@vercel/functions');
 const { sendTelegramAlert, setTelegramWebhook, getTelegramWebhookInfo } = require('../services/telegramService');
 const { isSameOriginRequest, allowRateLimitedRequest } = require('../services/requestGuard');
+const { respondWithSharedCache } = require('../services/sharedCache');
 const { fetchHistoricalData } = require('../services/backtestEngine');
 const { isDuplicateTelegramUpdate, processTelegramUpdate } = require('../services/telegramWebhookService');
 const { fetch_market_news, fetch_ma_deals } = require('../services/newsService');
@@ -93,39 +94,29 @@ router.get('/search-suggest', (req, res) => {
 
 // Batch realtime quotes for the Smart Portfolio panel.
 router.get('/portfolio/quotes', async (req, res) => {
-    try {
-        if (!await allowRateLimitedRequest(req, 'portfolio-quotes', { limit: 10, windowSeconds: 60 })) {
-            return res.status(429).json({ error: 'Terlalu banyak permintaan harga portofolio. Coba lagi sebentar.' });
-        }
-    } catch {
-        return res.status(503).json({ error: 'Layanan pembatasan permintaan sementara tidak tersedia.' });
-    }
     const tickers = String(req.query.tickers || '').split(',')
         .map(t => t.trim().toUpperCase().replace(/\.JK$/i, ''))
         .filter(Boolean)
+        .filter(ticker => /^[A-Z0-9]{2,5}$/.test(ticker))
         .filter((ticker, index, list) => list.indexOf(ticker) === index)
         .slice(0, 30);
-    if (!tickers.length) return res.json({ quotes: [], timestamp: new Date().toISOString() });
-
-    const results = await Promise.allSettled(tickers.map(async ticker => ({
-        ticker,
-        sector: get_sector_for_ticker(ticker),
-        quote: await get_stock_price(ticker)
-    })));
-    const quotes = results.filter(result => result.status === 'fulfilled').map(result => result.value);
-    const errorCount = results.filter(result => result.status === 'rejected').length;
-    if (errorCount > 0) {
-        return res.status(502).json({
-            quotes: [],
-            errors: errorCount,
-            incomplete: true,
-            timestamp: new Date().toISOString()
-        });
-    }
-    res.json({
-        quotes,
-        errors: 0,
-        timestamp: new Date().toISOString()
+    const cacheKey = `portfolio-quotes:${tickers.slice().sort().join(',') || 'empty'}`;
+    return respondWithSharedCache(req, res, {
+        cacheKey,
+        route: 'portfolio-quotes',
+        limit: 10,
+        ttlSeconds: 30,
+        errorPayload: () => ({ error: 'Harga portofolio sementara tidak tersedia.', quotes: [], dataFreshness: { state: 'unavailable' } })
+    }, async () => {
+        const results = await Promise.allSettled(tickers.map(async ticker => ({
+            ticker,
+            sector: get_sector_for_ticker(ticker),
+            quote: await get_stock_price(ticker)
+        })));
+        const quotes = results.filter(result => result.status === 'fulfilled').map(result => result.value);
+        const errorCount = results.filter(result => result.status === 'rejected').length;
+        if (errorCount > 0) throw new Error('Incomplete portfolio quotes');
+        return { quotes, errors: 0, timestamp: new Date().toISOString() };
     });
 });
 
@@ -138,13 +129,19 @@ router.get('/broksum/:ticker', async (req, res) => {
     if (!dateBounds) {
         return res.status(400).json({ error: 'Rentang tanggal tidak valid.' });
     }
-    try {
-        res.json(await fetchBroksum(ticker, dateBounds));
-    } catch (error) {
-        const failureType = error instanceof StockbitFeedError ? error.code : 'BROKSUM_INTERNAL_ERROR';
-        console.warn('[broksum] Stockbit provider request failed', { ticker, failureType, statusCode: error?.statusCode || null });
-        res.status(502).json({ error: 'Data broksum Stockbit sementara tidak tersedia.' });
-    }
+    const cacheKey = `broksum:${ticker}:${dateBounds.startDate}:${dateBounds.endDate}`;
+    return respondWithSharedCache(req, res, {
+        cacheKey,
+        route: 'broksum',
+        limit: 12,
+        ttlSeconds: 15,
+        validate: value => value?.dataSource === 'STOCKBIT' && Array.isArray(value.buyers) && Array.isArray(value.sellers),
+        onError: error => {
+            const failureType = error instanceof StockbitFeedError ? error.code : (error?.code || 'BROKSUM_INTERNAL_ERROR');
+            console.warn('[broksum] Stockbit provider request failed', { ticker, failureType, statusCode: error?.statusCode || null });
+        },
+        errorPayload: () => ({ error: 'Data broksum Stockbit sementara tidak tersedia.', dataFreshness: { state: 'unavailable' } })
+    }, () => fetchBroksum(ticker, dateBounds));
 });
 
 router.post('/telegram-webhook', (req, res) => {
@@ -206,42 +203,53 @@ router.post('/telegram/test-alert', async (req, res) => {
 
 // API: Analyze specific stock
 router.get('/analyze/:ticker', async (req, res) => {
-    try {
-        const ticker = (req.params.ticker || '').trim();
-        const data = await analyzeStock(ticker);
-        if (!data || !hasUsableRealtimeData(data.realtime, { allowZeroVolume: data.ticker === 'IHSG' || Boolean(data.is_suspended) })) {
-            return res.status(404).json({ error: 'Data realtime/historis emiten ini tidak tersedia di bursa saat ini.' });
-        }
-        res.json(data);
-    } catch {
-        res.status(404).json({ error: 'Data realtime/historis emiten ini tidak tersedia di bursa saat ini.' });
-    }
+    const ticker = String(req.params.ticker || '').trim().toUpperCase().replace(/\.JK$/i, '');
+    if (!/^[A-Z0-9]{2,5}$/.test(ticker)) return res.status(400).json({ error: 'Kode emiten tidak valid.' });
+    return respondWithSharedCache(req, res, {
+        cacheKey: `analyze:${ticker}`,
+        route: 'analyze',
+        limit: 20,
+        ttlSeconds: 30,
+        validate: data => Boolean(data && hasUsableRealtimeData(data.realtime, { allowZeroVolume: data.ticker === 'IHSG' || Boolean(data.is_suspended) })),
+        errorPayload: () => ({ error: 'Data realtime/historis emiten ini tidak tersedia di bursa saat ini.', dataFreshness: { state: 'unavailable' } })
+    }, () => analyzeStock(ticker));
 });
 
 router.get('/chart/:ticker', async (req, res) => {
     const ticker = String(req.params.ticker || '').trim().toUpperCase().replace(/\.JK$/i, '');
     if (!/^[A-Z0-9]{2,5}$/.test(ticker)) return res.status(400).json({ error: 'Kode emiten tidak valid.', candles: [] });
     const period = ['1m', '2m', '3m', '6m', '1y'].includes(req.query.period) ? req.query.period : '6m';
-    try {
+    return respondWithSharedCache(req, res, {
+        cacheKey: `chart:${ticker}:${period}`,
+        route: 'chart',
+        limit: 12,
+        ttlSeconds: 1800,
+        staleSeconds: 1800,
+        allowStale: true,
+        validate: candles => Array.isArray(candles) && candles.length > 0,
+        errorPayload: () => ({ error: 'Data realtime/historis emiten ini tidak tersedia di bursa saat ini.', candles: [], dataFreshness: { state: 'unavailable' } })
+    }, async () => {
         const candles = await fetchHistoricalData(ticker, period);
-        if (!Array.isArray(candles) || candles.length === 0) {
-            return res.status(502).json({ error: 'Data realtime/historis emiten ini tidak tersedia di bursa saat ini.', candles: [] });
-        }
-        return res.json({ ticker, period, candles, dataSource: 'Yahoo Finance' });
-    } catch {
-        return res.status(502).json({ error: 'Data realtime/historis emiten ini tidak tersedia di bursa saat ini.', candles: [] });
-    }
+        return { ticker, period, candles, dataSource: 'Yahoo Finance' };
+    });
 });
 
 // API: Corporate News per Ticker
 router.get('/corporate-news/:ticker', async (req, res) => {
-    try {
-        const ticker = (req.params.ticker || '').trim();
+    const ticker = String(req.params.ticker || '').trim().toUpperCase().replace(/\.JK$/i, '');
+    if (!/^[A-Z0-9]{2,5}$/.test(ticker)) return res.status(400).json({ error: 'Kode emiten tidak valid.', news: [], count: 0 });
+    return respondWithSharedCache(req, res, {
+        cacheKey: `corporate-news:${ticker}`,
+        route: 'corporate-news',
+        limit: 20,
+        ttlSeconds: 180,
+        staleSeconds: 900,
+        allowStale: true,
+        validate: value => value && Array.isArray(value.news)
+    }, async () => {
         const news = await fetch_corporate_news(ticker);
-        res.json({ ticker, news, count: news.length });
-    } catch (error) {
-        res.status(500).json({ error: error.message || 'Gagal memuat berita korporasi', news: [], count: 0 });
-    }
+        return { ticker, news, count: Array.isArray(news) ? news.length : 0 };
+    });
 });
 
 module.exports = router;

@@ -325,7 +325,10 @@ async function fetchMarketNewsFresh(previousItems) {
         }
 
         if (marketNewsCache && marketNewsCache.news?.length > 0) {
-            return marketNewsCache;
+            return {
+                ...marketNewsCache,
+                dataFreshness: { state: 'stale', asOf: new Date(marketNewsCacheTime).toISOString() }
+            };
         }
 
         return {
@@ -336,7 +339,12 @@ async function fetchMarketNewsFresh(previousItems) {
         };
     } catch (e) {
         console.error('Gagal menarik berita pasar:', e.message);
-        if (marketNewsCache && marketNewsCache.news?.length > 0) return marketNewsCache;
+        if (marketNewsCache && marketNewsCache.news?.length > 0) {
+            return {
+                ...marketNewsCache,
+                dataFreshness: { state: 'stale', asOf: new Date(marketNewsCacheTime).toISOString() }
+            };
+        }
         return { news: [], count: 0, lastUpdated: null, error: 'Gagal memuat berita pasar.' };
     }
 }
@@ -589,11 +597,21 @@ async function fetchMaDealsFresh(previousDeals) {
             return result;
         }
 
-        if (dealsCache && dealsCache.deals?.length > 0) return dealsCache;
+        if (dealsCache && dealsCache.deals?.length > 0) {
+            return {
+                ...dealsCache,
+                dataFreshness: { state: 'stale', asOf: new Date(dealsCacheTime).toISOString() }
+            };
+        }
         return { count: 0, deals: [], lastUpdated: formatWibTime(new Date()) };
     } catch (e) {
         console.error('Gagal memuat M&A deals:', e.message);
-        if (dealsCache && dealsCache.deals?.length > 0) return dealsCache;
+        if (dealsCache && dealsCache.deals?.length > 0) {
+            return {
+                ...dealsCache,
+                dataFreshness: { state: 'stale', asOf: new Date(dealsCacheTime).toISOString() }
+            };
+        }
         return { count: 0, deals: [], lastUpdated: formatWibTime(new Date()), error: e.message };
     }
 }

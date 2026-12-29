@@ -7,15 +7,17 @@ const {
     get_market_indices
 } = require('../services/stockService');
 const { isSameOriginRequest, allowRateLimitedRequest } = require('../services/requestGuard');
+const { respondWithSharedCache } = require('../services/sharedCache');
 
 // API: Run Screener (Superfast Multi-factor Engine)
 router.get('/screener', async (req, res) => {
-    try {
-        const data = await runScreener({ sendAlerts: false });
-        res.json(data);
-    } catch (error) {
-        res.status(500).json({ error: error.message || 'Gagal menjalankan screener' });
-    }
+    return respondWithSharedCache(req, res, {
+        cacheKey: 'screener:all',
+        route: 'screener',
+        limit: 10,
+        ttlSeconds: 180,
+        validate: value => Boolean(value && typeof value === 'object' && Array.isArray(value.swing) && Array.isArray(value.bsjp))
+    }, () => runScreener({ sendAlerts: false }));
 });
 
 // Trigger Telegram delivery using the same cached, deduplicated screener result as the UI.
@@ -39,32 +41,41 @@ router.post('/screener/telegram-alerts', async (req, res) => {
 
 // API: Market News (Realtime Indonesian Market News)
 router.get('/market-news', async (req, res) => {
-    try {
-        const data = await fetch_market_news();
-        res.json(data);
-    } catch (error) {
-        res.status(500).json({ error: error.message || 'Gagal memuat berita pasar', news: [] });
-    }
+    return respondWithSharedCache(req, res, {
+        cacheKey: 'market-news',
+        route: 'market-news',
+        limit: 20,
+        ttlSeconds: 60,
+        staleSeconds: 300,
+        allowStale: true,
+        validate: value => Boolean(value && Array.isArray(value.news) && !value.error)
+    }, fetch_market_news);
 });
 
 // API: Radar Saham Akuisisi & M&A Deals
 router.get('/deals', async (req, res) => {
-    try {
-        const data = await fetch_ma_deals();
-        res.json(data);
-    } catch (error) {
-        res.status(500).json({ error: error.message || 'Gagal memuat deals', deals: [] });
-    }
+    return respondWithSharedCache(req, res, {
+        cacheKey: 'market-deals',
+        route: 'market-deals',
+        limit: 20,
+        ttlSeconds: 60,
+        staleSeconds: 300,
+        allowStale: true,
+        validate: value => Boolean(value && Array.isArray(value.deals) && !value.error)
+    }, fetch_ma_deals);
 });
 
 // API: Live Market Indices (IHSG, USD/IDR, etc.)
 router.get('/market-indices', async (req, res) => {
-    try {
-        const data = await get_market_indices();
-        res.json(data);
-    } catch (error) {
-        res.status(500).json({ error: error.message || 'Gagal memuat indeks pasar' });
-    }
+    return respondWithSharedCache(req, res, {
+        cacheKey: 'market-indices',
+        route: 'market-indices',
+        limit: 30,
+        ttlSeconds: 30,
+        staleSeconds: 300,
+        allowStale: true,
+        validate: value => Boolean(value && value.is_live === true && Array.isArray(value.indices))
+    }, get_market_indices);
 });
 
 module.exports = router;
